@@ -13,7 +13,7 @@
 **Forward-deployed AI engineer** · Blockchain · Full-stack<br />
 Remote from Hong Kong (GMT+8)
 
-I embed with teams, find the problem worth solving and ship it to production. I use Claude Code agent pipelines to deliver smart contracts, full-stack apps and AI agents at a pace that used to take a full team.
+I embed with teams, find the problem worth solving and ship it to production. I use AI agent pipelines to ship production software at 10x speed - smart contracts, full-stack apps and AI agents, from first call to launch.
 
 > Entered by chance. Winning by choice.
 
@@ -41,7 +41,7 @@ I embed with teams, find the problem worth solving and ship it to production. I 
         <source media="(prefers-color-scheme: light)" srcset="./assets/stat-lexer-light.svg" />
         <img src="./assets/stat-lexer-light.svg" alt="$510k" width="100%" />
       </picture><br />
-      Daily perp volume on Lexer V2
+      Daily perp volume, Lexer V2
     </td>
   </tr>
   <tr>
@@ -51,7 +51,7 @@ I embed with teams, find the problem worth solving and ship it to production. I 
         <source media="(prefers-color-scheme: light)" srcset="./assets/stat-animoca-light.svg" />
         <img src="./assets/stat-animoca-light.svg" alt="700+" width="100%" />
       </picture><br />
-      NFT mints across Animoca campaigns
+      NFT mints, Animoca campaigns
     </td>
     <td width="50%" valign="top">
       <picture>
@@ -66,6 +66,20 @@ I embed with teams, find the problem worth solving and ship it to production. I 
 
 <h3>
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-activity-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/github-activity-light.svg" />
+    <img src="./assets/github-activity-light.svg" alt="GitHub Activity" />
+  </picture>
+</h3>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/github-stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/github-stats-light.svg" />
+  <img src="./assets/github-stats-light.svg" alt="All-time commits, pull requests opened and merged, and the last 52 weeks of contributions for 0xnicholasy" width="100%" />
+</picture>
+
+<h3>
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/work-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/work-light.svg" />
     <img src="./assets/work-light.svg" alt="Selected Work" />
@@ -75,29 +89,35 @@ I embed with teams, find the problem worth solving and ship it to production. I 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <p><strong><a href="https://omen.energy">OMEN</a></strong><br />
-      <code>Founding engineer</code></p>
-      RWA tokenization platform with blindbox mechanics, live on Base. Blindboxes scale to 1,000 items. Full NFT lifecycle from mint to secondary trade.
+      <p><strong><a href="https://www.unasunder.com/">Unasunder</a></strong><br />
+      <code>Co-founder &amp; CTO</code></p>
+      Multi-brand marketplace for fashion, lifestyle and culture: brand shops, gift boxes and an online blind box platform.
     </td>
     <td width="50%" valign="top">
-      <p><strong><a href="https://github.com/0xnicholasy/IntelliGuard">IntelliGuard</a></strong><br />
-      <code>ETHGlobal Taipei</code></p>
-      Won the Celo L2 Pool Prize. Catches phishing transfers, malicious contract calls and suspicious token approvals. <a href="https://intelli-guard.vercel.app/">View demo</a>
+      <p><strong><a href="https://www.0x354.studio/omenos">OmenOS</a></strong><br />
+      <code>Sole engineer</code></p>
+      Provably fair drop and draw engine on Base. Every item is locked in before the sale, Chainlink VRF decides who gets what, and every result is publicly verifiable. Blindboxes scale to 1,000 items. The full NFT lifecycle runs from mint to secondary trade.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <p><strong>AIVeronica</strong><br />
-      <code>Ronin</code></p>
-      700+ mints across campaigns, including the Pixels collaboration. Owned from build to deployment.
+      <p><strong><a href="https://www.0x354.studio/">0x354</a></strong><br />
+      <code>Founder</code></p>
+      Digital design studio in Hong Kong that builds fair systems, games and storefronts for businesses. OmenOS is its live product.
     </td>
     <td width="50%" valign="top">
-      <p><strong><a href="https://www.2vault.dev/">2Vault</a></strong><br />
-      <code>Chrome Web Store</code></p>
-      AI Chrome extension that turns saved articles into linked, searchable Obsidian notes.
+      <p><strong><a href="https://pithica.vercel.app/">Pithica</a></strong><br />
+      <code>Solo Builder</code></p>
+      Visual summaries of long articles and videos. Each link I drop in a Discord channel becomes a one-page explainer with a takeaway, a concept map and steps to try today.
     </td>
   </tr>
 </table>
+
+**Earlier work**
+
+- **[IntelliGuard](https://github.com/0xnicholasy/IntelliGuard)** - AI transaction guard that flags risky wallet transactions before you sign. Won the Celo L2 Pool Prize at ETHGlobal Taipei, built in 48 hours. The [demo](https://intelli-guard.vercel.app/) caught phishing transfers, malicious contract calls and suspicious token approvals.
+- **AIVeronica** - Sole developer on the homepage, dApp and backend. NFT sale campaigns reached 700+ mints on Ronin, including the Pixels collaboration.
+- **[2Vault](https://www.2vault.dev/)** - AI Chrome extension on the Chrome Web Store that turns saved articles into linked, searchable Obsidian notes. [View code](https://github.com/0xnicholasy/2vault)
 
 <h3>
   <picture>
@@ -107,28 +127,42 @@ I embed with teams, find the problem worth solving and ship it to production. I 
   </picture>
 </h3>
 
-Small tools I built to fix my own workflow.
-
 <table>
   <tr>
-    <td width="26%" valign="top"><strong><a href="https://github.com/0xnicholasy/snapclip">SnapClip</a></strong><br /><code>macOS</code></td>
-    <td valign="top">Every screenshot goes straight to the clipboard. The Desktop cleans itself up after five minutes.</td>
+    <td width="27%" valign="top"><strong><a href="https://github.com/0xnicholasy/snapclip">SnapClip</a></strong><br /><code>macOS - Menu bar</code></td>
+    <td valign="top">Every screenshot goes straight to the clipboard, and the Desktop cleans itself up after five minutes. <code>Shipped</code></td>
   </tr>
   <tr>
-    <td width="26%" valign="top"><strong><a href="https://github.com/0xnicholasy/claude-mod-todo-list">Todo List</a></strong><br /><code>Claude Code</code></td>
-    <td valign="top">Claude's task plan as a live tree in a pane and the status line, with plan-first enforcement.</td>
+    <td width="27%" valign="top"><strong><a href="https://github.com/0xnicholasy/claude-mod-todo-list">Todo List</a></strong><br /><code>Claude Code - Plugin</code></td>
+    <td valign="top">Claude's task plan as a live tree in a pane and the status line, with plan-first enforcement. <code>Shipped</code></td>
   </tr>
   <tr>
-    <td width="26%" valign="top"><strong><a href="https://github.com/0xnicholasy/grok-x-search-mcp">Grok X Search</a></strong><br /><code>MCP</code></td>
-    <td valign="top">Real-time X search, sentiment and account tracking inside Claude via the xAI Grok API.</td>
+    <td width="27%" valign="top"><strong><a href="https://github.com/0xnicholasy/claude-mod-collapse-tools">Claude Fold</a></strong><br /><code>Claude Code - Plugin</code></td>
+    <td valign="top">Collapses every tool-call row in the transcript to one line, so more of the session fits on screen. <code>Shipped</code></td>
   </tr>
   <tr>
-    <td width="26%" valign="top"><strong><a href="https://github.com/0xnicholasy/agent-remote">Agent Remote</a></strong><br /><code>watchOS</code></td>
-    <td valign="top">Approve, answer and dictate to coding agents on your Mac from your wrist. <code>prototype</code></td>
+    <td width="27%" valign="top"><strong><a href="https://github.com/0xnicholasy/agent-remote">Agent Remote</a></strong><br /><code>watchOS - macOS</code></td>
+    <td valign="top">Approve, answer and dictate to coding agents running on your Mac, from your wrist. <code>Prototype</code></td>
   </tr>
   <tr>
-    <td width="26%" valign="top"><strong><a href="https://github.com/0xnicholasy/claude-mod-agents-rpg">Agents Office</a></strong><br /><code>Claude Code</code></td>
-    <td valign="top">Session agents as pixel characters in an office. <code>building</code></td>
+    <td width="27%" valign="top"><strong><a href="https://github.com/0xnicholasy/claude-mod-agents-rpg">Agents Office</a></strong><br /><code>Claude Code - Mod</code></td>
+    <td valign="top">The agents in your Claude Code session as pixel characters in an office. <code>Building</code></td>
+  </tr>
+  <tr>
+    <td width="27%" valign="top"><strong><a href="https://www.omen.energy/">OmenOS</a></strong><br /><code>Web - Product</code></td>
+    <td valign="top">A provably fair drop and draw engine on Base, built end to end as the sole engineer. <code>Shipped</code></td>
+  </tr>
+  <tr>
+    <td width="27%" valign="top"><strong><a href="https://0xnicholasy.xyz/en/beyond-code">Tromsø After Dark</a></strong><br /><code>Web - 3D scene</code></td>
+    <td valign="top">A fjord under the northern lights, generated entirely in code. <code>Shipped</code></td>
+  </tr>
+  <tr>
+    <td width="27%" valign="top"><strong><a href="https://0xnicholasy.xyz/en/loop-breaker">Loop Breaker</a></strong><br /><code>Web - YouTube channel</code></td>
+    <td valign="top">Each video takes one task you already do and shows a better way to hand it to AI, with no coding. <code>Shipped</code></td>
+  </tr>
+  <tr>
+    <td width="27%" valign="top"><strong><a href="https://pithica.vercel.app/">Pithica</a></strong><br /><code>Web - Visual summaries</code></td>
+    <td valign="top">Visual summaries of long articles and videos: the point in ten seconds, a concept map and a step to try today. <code>Shipped</code></td>
   </tr>
 </table>
 
@@ -140,9 +174,9 @@ Small tools I built to fix my own workflow.
   </picture>
 </h3>
 
-- **Claude Code agent pipelines** - sub-agent orchestration, custom MCP servers, automated review in CI
-- **Forward deployed** - inside your team and constraints, from discovery to production, and still shipping after launch
-- **Remote, async-first** - GMT+8
+- **10x with AI** - I build with Claude Code agent pipelines, sub-agent orchestration, custom MCP servers and automated review in CI. That is how I shipped OMEN, a full RWA platform on Base, as one engineer.
+- **Forward deployed** - I work inside your team and your constraints. I own the problem from discovery to production and keep shipping after launch.
+- **Remote, async-first** - GMT+8.
 
 <h3>
   <picture>
@@ -152,7 +186,7 @@ Small tools I built to fix my own workflow.
   </picture>
 </h3>
 
-**`AI`**
+**`AI Engineering`**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-1-dark.svg" />
@@ -165,7 +199,7 @@ Small tools I built to fix my own workflow.
   <img src="./assets/tech-2-light.svg" alt="LangChain, n8n" />
 </picture>
 
-**`Blockchain`**
+**`Blockchain & Web3`**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-3-dark.svg" />
@@ -175,15 +209,25 @@ Small tools I built to fix my own workflow.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-4-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/tech-4-light.svg" />
-  <img src="./assets/tech-4-light.svg" alt="ethers.js, OpenZeppelin" />
+  <img src="./assets/tech-4-light.svg" alt="Ethers.js, OpenZeppelin" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-11-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/tech-11-light.svg" />
+  <img src="./assets/tech-11-light.svg" alt="ERC Standards, Contract Security" />
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-5-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/tech-5-light.svg" />
   <img src="./assets/tech-5-light.svg" alt="Chainlink, Solana, Anchor" />
 </picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-12-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/tech-12-light.svg" />
+  <img src="./assets/tech-12-light.svg" alt="DeFi / Restaking, Move (Aptos)" />
+</picture>
 
-**`Full-Stack`**
+**`Frontend Development`**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-6-dark.svg" />
@@ -193,7 +237,15 @@ Small tools I built to fix my own workflow.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-7-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/tech-7-light.svg" />
-  <img src="./assets/tech-7-light.svg" alt="TailwindCSS, NestJS, Node.js" />
+  <img src="./assets/tech-7-light.svg" alt="Tailwind CSS" />
+</picture>
+
+**`Backend & Languages`**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-13-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/tech-13-light.svg" />
+  <img src="./assets/tech-13-light.svg" alt="NestJS, Node.js, Java" />
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-8-dark.svg" />
@@ -201,7 +253,7 @@ Small tools I built to fix my own workflow.
   <img src="./assets/tech-8-light.svg" alt="FastAPI, Python, Rust" />
 </picture>
 
-**`Infra`**
+**`Data & Infrastructure`**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-9-dark.svg" />
@@ -222,7 +274,7 @@ Small tools I built to fix my own workflow.
   </picture>
 </h3>
 
-Specialty coffee, riichi mahjong and 15+ countries so far.
+Specialty coffee, riichi mahjong and 15+ countries so far. [One dirty a day](https://0xnicholasy.xyz/en/beyond-code) - cold milk, a fresh espresso shot poured on top, no stirring.
 
 <h3>
   <picture>
@@ -232,11 +284,20 @@ Specialty coffee, riichi mahjong and 15+ countries so far.
   </picture>
 </h3>
 
+Response time under 24 hours - HKT (GMT+8)
+
 <a href="https://0xnicholasy.xyz">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/contact-website-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/contact-website-light.svg" />
     <img src="./assets/contact-website-light.svg" alt="0xnicholasy.xyz" />
+  </picture>
+</a>
+<a href="https://github.com/0xnicholasy">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contact-github-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/contact-github-light.svg" />
+    <img src="./assets/contact-github-light.svg" alt="GitHub" />
   </picture>
 </a>
 <a href="https://www.linkedin.com/in/0xnicholasy">
@@ -252,12 +313,19 @@ Specialty coffee, riichi mahjong and 15+ countries so far.
     <source media="(prefers-color-scheme: light)" srcset="./assets/contact-x-light.svg" />
     <img src="./assets/contact-x-light.svg" alt="X" />
   </picture>
-</a>
+</a><br />
 <a href="https://medium.com/@0xnicholasy.eth">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/contact-medium-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/contact-medium-light.svg" />
     <img src="./assets/contact-medium-light.svg" alt="Medium" />
+  </picture>
+</a>
+<a href="https://www.threads.com/@nich.sharing">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contact-threads-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/contact-threads-light.svg" />
+    <img src="./assets/contact-threads-light.svg" alt="Threads" />
   </picture>
 </a>
 <a href="https://t.me/oxnicholasy">
