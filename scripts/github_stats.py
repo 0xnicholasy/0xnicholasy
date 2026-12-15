@@ -4,10 +4,11 @@ import json
 import os
 from datetime import UTC, date, datetime, timedelta
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 OVERVIEW = """
-query Activity($from: DateTime!, $to: DateTime!) {
+query Activity($from: DateTime!, $to: DateTime!, $opened: String!, $merged: String!) {
   user(login: "0xnicholasy") {
     contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
@@ -15,15 +16,17 @@ query Activity($from: DateTime!, $to: DateTime!) {
       }
     }
   }
-  opened: search(query: "author:0xnicholasy type:pr", type: ISSUE, first: 1) { issueCount }
-  merged: search(query: "author:0xnicholasy type:pr is:merged", type: ISSUE, first: 1) { issueCount }
+  opened: search(query: $opened, type: ISSUE, first: 1) { issueCount }
+  merged: search(query: $merged, type: ISSUE, first: 1) { issueCount }
 }
 """
 # Commit search counts commits in every repository the token can read, including
 # private organisation repositories. totalCommitContributions does not: it moves
 # private-repo commits into restrictedContributionsCount, which also holds PRs and
 # reviews, so it undercounts by an order of magnitude for org-heavy accounts.
-COMMIT_SEARCH = "https://api.github.com/search/commits?q=author:0xnicholasy&per_page=1"
+COMMIT_SEARCH = "https://api.github.com/search/commits?"
+# Every count and the heatmap cover the same 364 dates, ending today.
+DAYS = 364
 LEVELS = (
     "NONE",
     "FIRST_QUARTILE",
@@ -57,12 +60,21 @@ def call(url, body=None):
         raise RuntimeError(f"GitHub connection failed: {exc}") from exc
 
 
-def commit_count():
-    return count(call(COMMIT_SEARCH)["total_count"])
+def commit_count(since):
+    query = f"author:0xnicholasy author-date:>={since.isoformat()}"
+    url = COMMIT_SEARCH + urlencode({"q": query, "per_page": 1})
+    return count(call(url)["total_count"])
 
 
-def graphql(query, start, end):
-    variables = {"from": start.isoformat(), "to": end.isoformat()}
+def pr_queries(since):
+    # Both use created: so merged stays a subset of opened. A merged: filter
+    # would also count older PRs merged inside the window.
+    opened = f"author:0xnicholasy type:pr created:>={since.isoformat()}"
+    return {"opened": opened, "merged": opened + " is:merged"}
+
+
+def graphql(query, start, end, extra=None):
+    variables = {"from": start.isoformat(), "to": end.isoformat(), **(extra or {})}
     payload = call(
         "https://api.github.com/graphql", {"query": query, "variables": variables}
     )
@@ -82,7 +94,8 @@ def count(value):
 def fetch_stats(now):
     # Request a full year and take exactly 364 consecutive dates, including today.
     midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
-    data = graphql(OVERVIEW, midnight - timedelta(days=364), now)
+    since = now.date() - timedelta(days=DAYS - 1)
+    data = graphql(OVERVIEW, midnight - timedelta(days=364), now, pr_queries(since))
     user = data["user"]
     if not user:
         raise ValueError("GitHub returned no user for 0xnicholasy")
@@ -92,10 +105,10 @@ def fetch_stats(now):
         for week in calendar["weeks"]
         for day in week["contributionDays"]
     }
-    levels = [by_date[now.date() - timedelta(days=i)] for i in reversed(range(364))]
+    levels = [by_date[now.date() - timedelta(days=i)] for i in reversed(range(DAYS))]
     return {
         "updated": now.date().isoformat(),
-        "commits": commit_count(),
+        "commits": commit_count(since),
         "opened": data["opened"]["issueCount"],
         "merged": data["merged"]["issueCount"],
         "levels": levels,
@@ -114,7 +127,7 @@ def load_stats(fixture):
             count(stats[key])
         if stats["merged"] > stats["opened"]:
             raise ValueError("Merged PR count exceeds opened PR count")
-        if len(stats["levels"]) != 364 or any(count(n) > 4 for n in stats["levels"]):
+        if len(stats["levels"]) != DAYS or any(count(n) > 4 for n in stats["levels"]):
             raise ValueError("Expected 364 contribution levels between 0 and 4")
         return stats
     except (

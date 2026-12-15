@@ -6,6 +6,7 @@ import unittest
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
 import github_stats as stats
 
@@ -36,7 +37,19 @@ class ActivityTests(unittest.TestCase):
         rest.return_value = {"total_count": 6745}
         result = stats.fetch_stats(now)
         self.assertEqual(result["commits"], 6745)
-        self.assertEqual(rest.call_args.args[0], stats.COMMIT_SEARCH)
+        # Every count uses the heatmap's first date, 2024-01-04 for this `now`.
+        url = rest.call_args.args[0]
+        self.assertTrue(url.startswith(stats.COMMIT_SEARCH))
+        self.assertEqual(
+            parse_qs(urlsplit(url).query)["q"],
+            ["author:0xnicholasy author-date:>=2024-01-04"],
+        )
+        prs = query.call_args.args[3]
+        self.assertEqual(
+            prs["opened"], "author:0xnicholasy type:pr created:>=2024-01-04"
+        )
+        # Merged must filter on created: too, so it never exceeds opened.
+        self.assertEqual(prs["merged"], prs["opened"] + " is:merged")
         self.assertEqual((result["opened"], result["merged"]), (60, 49))
         self.assertEqual(result["levels"], [i % 5 for i in reversed(range(364))])
         self.assertEqual(query.call_count, 1)

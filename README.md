@@ -75,7 +75,7 @@ I embed with teams, find the problem worth solving and ship it to production. I 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/github-stats-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/github-stats-light.svg" />
-  <img src="./assets/github-stats-light.svg" alt="All-time commits, pull requests opened and merged, and the last 52 weeks of contributions for 0xnicholasy" width="100%" />
+  <img src="./assets/github-stats-light.svg" alt="Commits, pull requests opened and merged, and contributions over the past year for 0xnicholasy" width="100%" />
 </picture>
 
 <h3>

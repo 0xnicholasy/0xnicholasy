@@ -238,7 +238,7 @@ def render_activity(c, stats, sample):
     heading(c, "github-activity", "GitHub Activity")
     c.rect(0.5, 0.5, 767, 307, c.surface, c.border, 10)
     c.rect(21, 23, 8, 8, c.accent)
-    period = "SAMPLE / ALL TIME" if sample else "ALL TIME"
+    period = "SAMPLE / PAST YEAR" if sample else "PAST YEAR"
     updated = "updated " + stats["updated"]
     c.label(period, 41, 33, 20, 550, True, 0.04, c.accent)
     c.label(updated, 544, 33, 18, 500, True, 0.02, c.muted)

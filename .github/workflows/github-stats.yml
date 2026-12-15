@@ -2,7 +2,7 @@ name: GitHub activity
 
 on:
   schedule:
-    - cron: '23 3 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
