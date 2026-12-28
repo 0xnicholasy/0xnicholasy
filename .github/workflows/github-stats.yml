@@ -30,7 +30,12 @@ jobs:
         run: python -B scripts/render_assets.py --stats-only
       - name: Publish changed activity SVGs
         run: |
-          git add -- assets/github-{activity,stats}-{dark,light}.svg
+          git add -- assets/github-year.svg
+          # The four cards this one replaced. Pull requests leave them alone, because
+          # main rewrote them every hour and each rewrite would be a merge conflict.
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            git rm -q --ignore-unmatch -- assets/github-{activity,stats}-{dark,light}.svg
+          fi
           if git diff --cached --quiet; then
             exit 0
           fi
