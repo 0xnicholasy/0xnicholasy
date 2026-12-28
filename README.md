@@ -2,11 +2,11 @@
   <img src="./assets/banner.webp" alt="Nicholas Y., in large white letters pressed into dark terraced land with lime edges" width="100%" />
 </a>
 
-**Forward-deployed AI engineer in Hong Kong. Co-founder and CTO of [Unasunder](https://www.unasunder.com/).**
+**Forward-deployed AI engineer in Hong Kong. CTO of [Unasunder](https://www.unasunder.com/).**
 
-I build and ship production software with AI agent pipelines: smart contracts, full-stack apps and AI agents, from first call to launch.
+I join your team as an ongoing technical partner. We find the problem worth solving, I build it with AI agent pipelines, and your engineers can run it after launch.
 
-In forward-deployed work I join your team on-site, find the problem worth solving and take it to production. We agree the location for each engagement. Project, blockchain and full-stack work is remote from Hong Kong.
+Forward-deployed work is on-site with your team, and we agree the location for each engagement. Other work, such as smart contracts and full-stack apps, is remote from Hong Kong.
 
 - I built **OMEN** end to end as the only engineer. It is live on Base.
 - Lexer Markets V2, an exchange I developed and deployed on Arbitrum, peaked at **$510k** of perp volume in a day.
@@ -21,7 +21,7 @@ In forward-deployed work I join your team on-site, find the problem worth solvin
   <img src="./assets/work-unasunder.webp" alt="A black Unasunder gift box lifted out of its own printed picture, above stepped blocks" width="100%" />
 </a>
 
-Co-founder and CTO. A multi-brand marketplace for fashion, lifestyle and culture, with brand shops, gift boxes and an online blind box platform. Designers change the live sites through Claude Code, and every change waits for a pull request, CI and owner approval.
+CTO. A multi-brand marketplace for fashion, lifestyle and culture, with brand shops, gift boxes and an online blind box platform. Designers change the live sites through Claude Code, and every change waits for a pull request, CI and owner approval.
 
 ### [OmenOS](https://www.0x354.studio/omenos)
 
@@ -104,6 +104,6 @@ I build AI systems with Claude Code, MCP, the OpenAI API, LangChain and n8n. On-
   <img src="./assets/closing.webp" alt="Let's talk" width="100%" />
 </a>
 
-Tell me what you're building or hiring for, your timeline and where your team works. I reply within 24 hours, Hong Kong time (GMT+8).
+Tell me about your team, the problem you want solved and where you work. If you're hiring, tell me about the role. I reply within 24 hours, Hong Kong time (GMT+8).
 
 [Website](https://www.0xnicholasy.xyz/en), [email](mailto:0xnicholasy.eth@gmail.com), [LinkedIn](https://www.linkedin.com/in/0xnicholasy), [Telegram](https://t.me/oxnicholasy), [X](https://x.com/0xnicholasy) or [Medium](https://medium.com/@0xnicholasy.eth)
