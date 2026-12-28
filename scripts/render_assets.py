@@ -12,13 +12,13 @@ from github_stats import load_stats
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "assets"
 FONTS = {
-    "text": TTFont(HERE / "fonts/familjen-grotesk-latin.woff2"),
     "mono": TTFont(HERE / "fonts/jetbrains-mono-latin.woff2"),
 }
 # The metal business card of the site's Teardown design. Lime is only its edge.
 METAL, BARE, SOFT, LIME = "#242524", "#F2F2F0", "#B9BAB8", "#A3E635"
-# A quiet day is a dark hole; the busier the day, the more bright metal shows.
-MILLED = ("#121312", "#4C4D4B", "#828381", "#BEBFBC", "#F2F2F0")
+# A day without activity is a dark hole; the busier the day, the more bright metal
+# shows. Every active level keeps 3:1 contrast against the card.
+MILLED = ("#121312", "#737472", "#9C9D9A", "#C8C9C6", "#F2F2F0")
 WIDTH, HEIGHT, EDGE = 560, 254, 5
 
 
@@ -59,8 +59,8 @@ def activity_svg(stats, sample):
     parts = [
         f'<rect width="{WIDTH}" height="{HEIGHT}" rx="6" fill="{LIME}"/>',
         f'<rect width="{WIDTH}" height="{HEIGHT - EDGE}" rx="6" fill="{METAL}"/>',
-        label(period, 20, 36, 17),
-        label(f"Updated {stats['updated']}", WIDTH - 20 - 18 * 0.6 * 17, 36, 17),
+        label(period, 20, 38, 20),
+        label(f"Updated {stats['updated']}", WIDTH - 20 - 18 * 0.6 * 20, 38, 20),
     ]
     figures = [
         ("commits", "Commits"),
@@ -69,9 +69,9 @@ def activity_svg(stats, sample):
     ]
     for i, (key, name) in enumerate(figures):
         x, value = 20 + i * 182, f"{stats[key]:,}"
-        size = min(62, 310 / len(value))
-        parts.append(label(value, x - 2, 104, size, "text", 600, -0.035, BARE))
-        parts.append(label(name, x, 132, 17))
+        size = min(54, 310 / len(value))
+        parts.append(label(value, x - 2, 104, size, "mono", 700, -0.035, BARE))
+        parts.append(label(name, x, 134, 20))
     # The lit lower lip of every hole, then one path per level.
     parts.append(f'<path fill="#50514F" d="{squares(range(364), 0.7)}"/>')
     for level, color in enumerate(MILLED):
