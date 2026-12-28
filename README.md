@@ -15,35 +15,35 @@ In forward-deployed work I join your team on-site, find the problem worth solvin
 
 ## Selected work
 
+### [Unasunder](https://www.unasunder.com/)
+
 <a href="https://www.unasunder.com/">
   <img src="./assets/work-unasunder.webp" alt="A black Unasunder gift box lifted out of its own printed picture, above stepped blocks" width="100%" />
 </a>
 
-### [Unasunder](https://www.unasunder.com/)
-
 Co-founder and CTO. A multi-brand marketplace for fashion, lifestyle and culture, with brand shops, gift boxes and an online blind box platform. Designers change the live sites through Claude Code, and every change waits for a pull request, CI and owner approval.
+
+### [OmenOS](https://www.0x354.studio/omenos)
 
 <a href="https://www.0x354.studio/omenos">
   <img src="./assets/work-omenos.webp" alt="A white OMEN capsule machine lifted out of its printed picture, above ringed land" width="100%" />
 </a>
 
-### [OmenOS](https://www.0x354.studio/omenos)
-
 Sole engineer. A provably fair drop and draw engine on Base. Every item is locked in before the sale, Chainlink VRF decides who gets what, and anyone can verify the result. Boxes scale to 1,000 items, and buyers never need gas or a seed phrase.
+
+### [0x354](https://www.0x354.studio/)
 
 <a href="https://www.0x354.studio/">
   <img src="./assets/work-0x354.webp" alt="The 0x354 lettering lifted off a sheet of embossed paper, above cracked plates of land" width="100%" />
 </a>
 
-### [0x354](https://www.0x354.studio/)
-
 Founder. A digital design studio in Hong Kong that builds fair systems, games and storefronts for businesses. OmenOS is its live product.
+
+### [Pithica](https://pithica.com/)
 
 <a href="https://pithica.com/">
   <img src="./assets/work-pithica.webp" alt="Crumpled notes beside a tidy concept map, lifted off a Pithica sheet above long dunes" width="100%" />
 </a>
-
-### [Pithica](https://pithica.com/)
 
 Solo builder. Visual summaries of long articles and videos. Each link I drop in a Discord channel becomes a one-page explainer with a takeaway, a concept map and steps to try today.
 
