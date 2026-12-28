@@ -1,0 +1,76 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Familjen Grotesk"; src: url("../fonts/familjen-grotesk-latin.woff2"); font-weight: 400 700; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #141414; overflow: hidden; }
+  #scene { position: relative; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .word { position: absolute; font: 700 100px/1 "Familjen Grotesk"; letter-spacing: -.045em; white-space: nowrap; color: #F4F4F4; }
+  /* The exploded object of the site's portfolio.css, held half open. */
+  .stage { position: absolute; perspective: 2200px; }
+  .stack { position: relative; aspect-ratio: 4 / 3; transform-style: preserve-3d; transform: rotateX(48deg) rotateZ(calc(var(--dir) * -30deg)); }
+  .layer { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--gap) * var(--lift))); }
+  .layer img { position: absolute; width: 100%; height: 100%; }
+  .slice { position: absolute; inset: 0; background: #2C2C2C; -webkit-mask: var(--cut) 0 0 / 100% 100%; mask: var(--cut) 0 0 / 100% 100%; }
+  .slice:first-child { background: #A3E635; }
+  .side { position: absolute; background: #A3E635; }
+  .foot { left: 0; right: 0; top: 100%; height: 7px; transform-origin: 50% 0; transform: rotateX(-90deg); }
+  .end { top: 0; bottom: 0; left: 100%; width: 7px; transform-origin: 0 50%; transform: rotateY(90deg); background: #6F9A2A; }
+  .mirror .end { left: auto; right: 100%; transform-origin: 100% 50%; transform: rotateY(-90deg); }
+  .post { position: absolute; width: calc(var(--gap) * 2.1); height: 1.5px; background: #A3E635; transform-origin: 0 50%; transform: rotateY(-90deg); }
+</style>
+<div id="scene"><canvas></canvas></div>
+<script>
+const FORMS = ["contours", "blocks", "rings", "dunes", "cells"];
+const el = (parent, tag, name, style = {}) => { const node = document.createElement(tag); node.className = name; for (const [k, v] of Object.entries(style)) node.style.setProperty(k, v); parent.append(node); return node; };
+
+function drawLand(scene, frag, shapes) {
+  const text = (frag + "").replace("float land(vec2 p)", "float contours(vec2 p)").replace("float height(vec2 p)", () => shapes + "float height(vec2 p)")
+    .replace("RIM * lit *", "RIM * lit * clamp(0.1 / (fwidth(h) * uPx), 0.1, 1.0) *");
+  const canvas = document.querySelector("canvas"), ratio = devicePixelRatio;
+  canvas.width = scene.width * ratio; canvas.height = scene.height * ratio;
+  const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false }), program = gl.createProgram();
+  const vertex = "#version 300 es\nvoid main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4.0 - 1.0, 0.0, 1.0); }";
+  for (const [kind, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, text]]) {
+    const shader = gl.createShader(kind); gl.shaderSource(shader, source); gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program); gl.useProgram(program);
+  const at = (name) => gl.getUniformLocation(program, name), boxes = new Float32Array(32), deep = new Float32Array(8);
+  (scene.flat || []).forEach(([x, y, w, h, d], i) => { boxes.set([x + scene.at[0], y + scene.at[1], w, h], i * 4); deep[i] = d; });
+  const turns = new Float32Array(8);
+  if (scene.turn) turns.set([scene.at[1] + scene.turn[0], 1e6, FORMS.indexOf(scene.turn[1]), 1]);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.uniform2f(at("uSize"), canvas.width, canvas.height); gl.uniform1f(at("uPx"), ratio); gl.uniform1f(at("uTime"), 0);
+  gl.uniform2f(at("uAt"), ...scene.at); gl.uniform4fv(at("uBox"), boxes); gl.uniform1fv(at("uDeep"), deep);
+  gl.uniform1i(at("uHot"), -1); gl.uniform2f(at("uTilt"), 0, 0); gl.uniform3f(at("uPoint"), 0, 0, 0);
+  gl.uniform4fv(at("uTurn"), turns); gl.uniform1i(at("uFirst"), FORMS.indexOf(scene.form));
+  gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
+  if (gl.getError()) throw Error("The land was not drawn");
+}
+
+function drawObject(root, { id, mirror, x, y, width, gap }) {
+  const stage = el(root, "div", mirror ? "stage mirror" : "stage", { left: x + "px", top: y + "px", width: width + "px", "--dir": mirror ? -1 : 1, "--gap": gap + "px" });
+  const stack = el(stage, "div", "stack"), layer = (lift) => el(stack, "div", "layer", { "--lift": lift }), src = (part) => `pictures/${id}-${part}.webp`;
+  const sheet = layer(0); el(sheet, "img", "").src = src("sheet"); el(sheet, "i", "side foot"); el(sheet, "i", "side end");
+  const things = layer(2.1); things.style.setProperty("--cut", `url("${src("front")}")`);
+  for (let n = 0; n < 5; n++) el(things, "i", "slice", { transform: `translateZ(${(n - 5) * 4}px)` });
+  el(things, "img", "").src = src("front");
+  for (const [left, top] of [[0, 0], [100, 0], [100, 100], [0, 100]]) el(stack, "i", "post", { left: left + "%", top: top + "%" });
+}
+
+window.draw = async (scene, frag, shapes) => {
+  const root = document.querySelector("#scene");
+  root.querySelectorAll(":scope > :not(canvas)").forEach((node) => node.remove());
+  root.style.width = scene.width + "px"; root.style.height = scene.height + "px";
+  drawLand(scene, frag, shapes);
+  for (const word of scene.words || []) el(root, "div", "word", { left: word.x + "px", top: word.y + "px", "font-size": word.size + "px" }).textContent = word.text;
+  if (scene.object) drawObject(root, scene.object);
+  await document.fonts.load('700 100px "Familjen Grotesk"', "Nicholas Y.");
+  if (![...document.fonts].every((face) => face.status === "loaded")) throw Error("Font missing");
+  await Promise.all([...document.images].map((image) => image.decode()));
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+};
+</script>
