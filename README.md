@@ -8,7 +8,7 @@ I join your team as an ongoing technical partner. We find the problem worth solv
 
 Forward-deployed work is on-site with your team, and we agree the location for each engagement. Other work, such as smart contracts and full-stack apps, is remote from Hong Kong.
 
-- I built **OMEN** end to end as the only engineer. It is live on Base.
+- I built the backend and smart contracts of **OMEN** alone, and about 90% of its frontend with a designer. It is live on Base.
 - Lexer Markets V2, an exchange I developed and deployed on Arbitrum, peaked at **$510k** of perp volume in a day.
 - The AIVeronica campaigns I built at Animoca Brands reached **700+** NFT mints.
 - I hold **4** Anthropic Academy credentials, including [Claude Code in Action](https://verify.skilljar.com/c/6e73d6nnpjb5) and [MCP: Advanced Topics](https://verify.skilljar.com/c/jd2sjx9vko7t).
@@ -29,7 +29,7 @@ CTO. A multi-brand marketplace for fashion, lifestyle and culture, with brand sh
   <img src="./assets/work-omenos.webp" alt="A white OMEN capsule machine lifted out of its printed picture, above ringed land" width="100%" />
 </a>
 
-Sole engineer. A provably fair drop and draw engine on Base. Every item is locked in before the sale, Chainlink VRF decides who gets what, and anyone can verify the result. Boxes scale to 1,000 items, and buyers never need gas or a seed phrase.
+I built the backend and smart contracts alone. A provably fair drop and draw engine on Base. Every item is locked in before the sale, Chainlink VRF decides who gets what, and anyone can verify the result. Boxes scale to 1,000 items, and buyers never need gas or a seed phrase.
 
 ### [0x354](https://www.0x354.studio/)
 
@@ -62,7 +62,7 @@ Solo builder. Visual summaries of long articles and videos. Each link I drop in 
 <table>
   <tr>
     <td width="64"><img src="./assets/app-omenos.webp" alt="" width="48" height="48" /></td>
-    <td><strong><a href="https://www.omen.energy/">OmenOS</a></strong><br />A provably fair drop and draw engine on Base, built end to end as the sole engineer.</td>
+    <td><strong><a href="https://www.omen.energy/">OmenOS</a></strong><br />A provably fair drop and draw engine on Base. I built its backend and smart contracts alone.</td>
   </tr>
   <tr>
     <td width="64"><img src="./assets/app-pithica.webp" alt="" width="48" height="48" /></td>
